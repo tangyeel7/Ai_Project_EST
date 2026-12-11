@@ -2,6 +2,7 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import csv
 import json
+import os
 from pathlib import Path
 import re
 import socket
@@ -121,7 +122,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", default="0.0.0.0")
-    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8765)))
     parser.add_argument("--model", default=str(ROOT / "models" / "dasig_forearm_cnn_lstm.pt"))
     args = parser.parse_args()
 
@@ -150,7 +151,7 @@ def main():
                 qr_path = ROOT / "data" / "phone_qr.png"
                 qr_path.parent.mkdir(parents=True, exist_ok=True)
                 qr.make_image(fill_color="black", back_color="white").save(qr_path)
-            except ImportError:
+            except Exception:
                 pass
         except OSError:
             pass

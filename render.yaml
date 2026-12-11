@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: ai-project-est-live
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: python -m src.live_server
